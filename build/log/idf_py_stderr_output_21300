@@ -1,0 +1,21 @@
+Command: ninja all
+Configuration Report                                                           
++-----------------------------------------------------------------------------+
+|  Parser Version: 1                                                          |
+|  Verbosity: default                                                         |
+|  Defaults policy: sdkconfig                                                 |
+|  Status: Finished with notifications                                        |
+|                                                                             |
+| Miscellaneous                                                               |
+| +-------------------------------------------------------------------------+ |
+| | * Choice PARTITION_TABLE_TYPE has no valid sdkconfig selection set to   | |
+| | y. Will use Kconfig default selection PARTITION_TABLE_SINGLE_APP.       | |
+| +-------------------------------------------------------------------------+ |
+| Disabled Symbols/Choices With User-Set Value                                |
+| +-------------------------------------------------------------------------+ |
+| | * PARTITION_TABLE_CUSTOM_FILENAME (defined at                           | |
+| | C:/esp/v6.0.1/esp-idf/components/partition_table/Kconfig.projbuild:129) | |
+| | with user-set value partitions.csv from                                 | |
+| | C:/Users/mateu/Documents/Projetos/ESP/meu_projeto/sdkconfig             | |
+| +-------------------------------------------------------------------------+ |
++-----------------------------------------------------------------------------+

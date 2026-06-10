@@ -1,0 +1,7 @@
+"-specs=C:/Users/mateu/Documents/Projetos/ESP/meu_projeto/build/bootloader/specs/picolibc.specs"
+-Wno-frame-address
+-mlongcalls
+-fno-builtin-memcpy
+-fno-builtin-memset
+-fno-builtin-bzero
+-fno-rtti

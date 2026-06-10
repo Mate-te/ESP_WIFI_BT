@@ -1,0 +1,141 @@
+Command: C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe C:\esp\v6.0.1\esp-idf\tools/idf_monitor.py -p COM5 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\mateu\Documents\Projetos\ESP\meu_projeto\build\hello_world.elf C:\Users\mateu\Documents\Projetos\ESP\meu_projeto\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe' 'C:\esp\v6.0.1\esp-idf\tools\idf.py' '-p' 'COM5'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boo�ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.1 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Jun  6 2026 14:39:41[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (35) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (49) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+[0;32mI (62) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+[0;32mI (69) boot:  2 app0             factory app      00 00 00010000 00300000[0m
+[0;32mI (75) boot:  3 spiffs           Unknown data     01 82 00310000 000f0000[0m
+[0;32mI (82) boot: End of partition table[0m
+[0;32mI (85) boot: Defaulting to factory image[0m
+[0;32mI (89) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=343bch (213948) map[0m
+[0;32mI (173) esp_image: segment 1: paddr=000443e4 vaddr=3ffbdb60 size=05fa4h ( 24484) load[0m
+[0;32mI (182) esp_image: segment 2: paddr=0004a390 vaddr=40080000 size=05c88h ( 23688) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=fa240h (1024576) map[0m
+[0;32mI (557) esp_image: segment 4: paddr=0014a268 vaddr=40085c88 size=1a004h (106500) load[0m
+[0;32mI (601) esp_image: segment 5: paddr=00164274 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (617) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (617) boot: Disabling RNG early entropy source...[0m
+[0;32mI (628) cpu_start: Multicore app[0m
+[0;32mI (636) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (636) cpu_start: Pro cpu start user code[0m
+[0;32mI (636) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (638) app_init: Application information:[0m
+[0;32mI (642) app_init: Project name:     hello_world[0m
+[0;32mI (646) app_init: App version:      1[0m
+[0;32mI (650) app_init: Compile time:     Jun  6 2026 14:38:53[0m
+[0;32mI (655) app_init: ELF file SHA256:  31d10d79a...[0m
+[0;32mI (659) app_init: ESP-IDF:          v6.0.1[0m
+[0;32mI (663) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (667) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (671) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (675) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (681) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (686) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (691) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (696) heap_init: At 3FFCEF40 len 000110C0 (68 KiB): DRAM[0m
+[0;32mI (701) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (707) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (712) heap_init: At 4009FC8C len 00000374 (0 KiB): IRAM[0m
+[0;32mI (719) spi_flash: detected chip: generic[0m
+[0;32mI (721) spi_flash: flash io: dio[0m
+[0;32mI (726) coexist: coex firmware version: b00e8cb[0m
+[0;32mI (729) main_task: Started on CPU0[0m
+[0;32mI (739) main_task: Calling app_main()[0m
+[0;32mI (759) BTDM_INIT: BT controller compile version [a5d37fe][0m
+[0;32mI (759) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (759) BTDM_INIT: Bluetooth MAC: f0:24:f9:57:70:e6[0m
+[0;32mI (769) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (849) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1489) main: BT SPP pronto. Dispositivo: ESP32_SPP[0m
+[0;32mI (1499) main: BT init concluído![0m
+[0;32mI (1519) wifi:wifi driver task: 3ffde2bc, prio:23, stack:6656, core=0[0m
+[0;32mI (1529) wifi:wifi firmware version: b37c951[0m
+[0;32mI (1529) wifi:wifi certification version: v7.0[0m
+[0;32mI (1529) wifi:config NVS flash: enabled[0m
+[0;32mI (1529) wifi:config nano formatting: disabled[0m
+[0;32mI (1529) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1539) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1539) wifi:Init management short buffer num: 32[0m
+[0;32mI (1549) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1549) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1559) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1559) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1569) wifi_init: rx ba win: 6[0m
+[0;32mI (1569) wifi_init: accept mbox: 6[0m
+[0;32mI (1569) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1569) wifi_init: udp mbox: 6[0m
+[0;32mI (1579) wifi_init: tcp mbox: 6[0m
+[0;32mI (1579) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1579) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1579) wifi_init: tcp mss: 1440[0m
+[0;32mI (1589) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1589) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1609) wifi:mode : softAP (f0:24:f9:57:70:e5)[0m
+[0;32mI (1619) wifi:Total power save buffer number: 16[0m
+[0;32mI (1619) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1619) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1619) main: AP pronto. SSID: ESP32_AP  IP: 192.168.4.1  Porta: 5000[0m
+[0;32mI (1619) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1629) main: [WiFi] Aguardando Python...[0m
+[0;32mI (1639) main_task: Returned from app_main()[0m
+[0;33mW (7409) BT_HCI: hcif conn complete: hdl 0x80, st 0x0[0m
+[0;33mW (10619) BT_HCI: hcif disc complete: hdl 0x80, rsn 0x13 dev_find 1[0m
+[0;32mI (11049) wifi:new:<1,1>, old:<1,1>, ap:<1,1>, sta:<255,255>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (11049) wifi:station: 00:45:e2:95:1d:ab join, AID=1, bgn, 40U[0m
+[0;32mI (11549) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (14149) wifi:<ba-add>idx:2 (ifx:1, 00:45:e2:95:1d:ab), tid:0, ssn:68, winSize:64[0m
+[0;32mI (42169) main: [WiFi] Recebendo 1272 pontos...[0m
+[0;32mI (42179) main: [WiFi] OK! x[0]=21 y[0]=0 pwm[0]=2999[0m
+[0;32mI (42179) main:   [0] x=21 y=0 pwm=2999[0m
+[0;32mI (42179) main:   [1] x=43 y=0 pwm=2999[0m
+[0;32mI (42179) main:   [2] x=62 y=0 pwm=2999[0m
+[0;32mI (42179) main:   ... (1266 pontos omitidos) ...[0m
+[0;32mI (42189) main:   [1269] x=-477 y=-21 pwm=3000[0m
+[0;32mI (42189) main:   [1270] x=-454 y=-21 pwm=2999[0m
+[0;32mI (42199) main:   [1271] x=-435 y=-21 pwm=2999[0m
+[0;33mW (42199) main: BT não conectado, dados não enviados.[0m
+[0;32mI (42209) main: [WiFi] Aguardando Python...[0m
+[0;32mI (50109) main: [WiFi] Recebendo 1272 pontos...[0m
+[0;32mI (50119) main: [WiFi] OK! x[0]=21 y[0]=0 pwm[0]=2999[0m
+[0;32mI (50119) main:   [0] x=21 y=0 pwm=2999[0m
+[0;32mI (50119) main:   [1] x=43 y=0 pwm=2999[0m
+[0;32mI (50119) main:   [2] x=62 y=0 pwm=2999[0m
+[0;32mI (50119) main:   ... (1266 pontos omitidos) ...[0m
+[0;32mI (50129) main:   [1269] x=-477 y=-21 pwm=3000[0m
+[0;32mI (50129) main:   [1270] x=-454 y=-21 pwm=2999[0m
+[0;32mI (50139) main:   [1271] x=-435 y=-21 pwm=2999[0m
+[0;33mW (50139) main: BT não conectado, dados não enviados.[0m
+[0;32mI (50149) main: [WiFi] Aguardando Python...[0m
+[0;33mW (185169) BT_HCI: hcif conn complete: hdl 0x81, st 0x0[0m
+[0;33mW (189129) BT_HCI: hcif disc complete: hdl 0x81, rsn 0x13 dev_find 1[0m
+[0;32mI (195929) main: [WiFi] Recebendo 1272 pontos...[0m
+[0;32mI (195939) main: [WiFi] OK! x[0]=21 y[0]=0 pwm[0]=2999[0m
+[0;32mI (195939) main:   [0] x=21 y=0 pwm=2999[0m
+[0;32mI (195939) main:   [1] x=43 y=0 pwm=2999[0m
+[0;32mI (195939) main:   [2] x=62 y=0 pwm=2999[0m
+[0;32mI (195949) main:   ... (1266 pontos omitidos) ...[0m
+[0;32mI (195949) main:   [1269] x=-477 y=-21 pwm=3000[0m
+[0;32mI (195949) main:   [1270] x=-454 y=-21 pwm=2999[0m
+[0;32mI (195959) main:   [1271] x=-435 y=-21 pwm=2999[0m
+[0;33mW (195959) main: BT não conectado, dados não enviados.[0m
+[0;32mI (195969) main: [WiFi] Aguardando Python...[0m

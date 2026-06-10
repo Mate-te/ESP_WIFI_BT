@@ -1,0 +1,25 @@
+Command: cmake -G Ninja -B C:\Users\mateu\Documents\Projetos\ESP\meu_projeto\build -DPYTHON_DEPS_CHECKED=1 -DPYTHON=C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe -DESP_PLATFORM=1 -DCCACHE_ENABLE=False C:\Users\mateu\Documents\Projetos\ESP\meu_projeto
+Configuration Report                                                           
++-----------------------------------------------------------------------------+
+|  Parser Version: 1                                                          |
+|  Verbosity: default                                                         |
+|  Defaults policy: sdkconfig                                                 |
+|  Status: Finished with notifications                                        |
+|                                                                             |
+| Default Value Mismatch                                                      |
+| +-------------------------------------------------------------------------+ |
+| | Using sdkconfig default values                                       |  | |
+| | Choice symbols with different default selection between sdkconfig    |  | |
+| | and Kconfig                                                          |  | |
+| | PARTITION_TABLE_TYPE: Kconfig default selection:                     |  | |
+| | PARTITION_TABLE_SINGLE_APP, sdkconfig default selection:             |  | |
+| | PARTITION_TABLE_CUSTOM                                               |  | |
+| +-------------------------------------------------------------------------+ |
+| Multiple Assignments                                                        |
+| +----------------------------------------------------+                      |
+| | Choice PARTITION_TABLE_TYPE:                       |                      |
+| |     PARTITION_TABLE_SINGLE_APP (default selection) |                      |
+| |     PARTITION_TABLE_CUSTOM (default selection)     |                      |
+| |     -> using PARTITION_TABLE_CUSTOM                |                      |
+| +----------------------------------------------------+                      |
++-----------------------------------------------------------------------------+
