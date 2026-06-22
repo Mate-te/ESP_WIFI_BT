@@ -1,0 +1,444 @@
+Command: C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe C:\esp\v6.0.1\esp-idf\tools/idf_monitor.py -p COM5 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\mateu\Documents\Projetos\ESP\meu_projeto\build\hello_world.elf C:\Users\mateu\Documents\Projetos\ESP\meu_projeto\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe' 'C:\esp\v6.0.1\esp-idf\tools\idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.1 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Jun 15 2026 15:47:06[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (35) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (49) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+[0;32mI (62) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+[0;32mI (69) boot:  2 app0             factory app      00 00 00010000 00300000[0m
+[0;32mI (75) boot:  3 spiffs           Unknown data     01 82 00310000 000f0000[0m
+[0;32mI (82) boot: End of partition table[0m
+[0;32mI (85) boot: Defaulting to factory image[0m
+[0;32mI (89) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=346cch (214732) map[0m
+[0;32mI (173) esp_image: segment 1: paddr=000446f4 vaddr=3ffbdb60 size=05fa4h ( 24484) load[0m
+[0;32mI (183) esp_image: segment 2: paddr=0004a6a0 vaddr=40080000 size=05978h ( 22904) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=fa964h (1026404) map[0m
+[0;32mI (558) esp_image: segment 4: paddr=0014a98c vaddr=40085978 size=1a314h (107284) load[0m
+[0;32mI (602) esp_image: segment 5: paddr=00164ca8 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (618) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (618) boot: Disabling RNG early entropy source...[0m
+[0;32mI (629) cpu_start: Multicore app[0m
+[0;32mI (637) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (637) cpu_start: Pro cpu start user code[0m
+[0;32mI (637) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (639) app_init: Application information:[0m
+[0;32mI (643) app_init: Project name:     hello_world[0m
+[0;32mI (647) app_init: App version:      6b2eab3-dirty[0m
+[0;32mI (652) app_init: Compile time:     Jun 15 2026 15:45:03[0m
+[0;32mI (657) app_init: ELF file SHA256:  536fabc32...[0m
+[0;32mI (661) app_init: ESP-IDF:          v6.0.1[0m
+[0;32mI (665) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (669) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (673) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (677) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (683) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (688) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (693) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (698) heap_init: At 3FFCF150 len 00010EB0 (67 KiB): DRAM[0m
+[0;32mI (703) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (709) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (714) heap_init: At 4009FC8C len 00000374 (0 KiB): IRAM[0m
+[0;32mI (721) spi_flash: detected chip: generic[0m
+[0;32mI (723) spi_flash: flash io: dio[0m
+[0;32mI (728) coexist: coex firmware version: b00e8cb[0m
+[0;32mI (731) main_task: Started on CPU0[0m
+[0;32mI (741) main_task: Calling app_main()[0m
+[0;32mI (761) BTDM_INIT: BT controller compile version [a5d37fe][0m
+[0;32mI (761) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (761) BTDM_INIT: Bluetooth MAC: f0:24:f9:57:70:e6[0m
+[0;32mI (771) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (861) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1471) main: [BT] SPP pronto. Buscando HornetBT...[0m
+[0;32mI (1471) main: [BT] init concluído![0m
+[0;32mI (1501) wifi:wifi driver task: 3ffe3c0c, prio:23, stack:6656, core=0[0m
+[0;32mI (1511) wifi:wifi firmware version: b37c951[0m
+[0;32mI (1511) wifi:wifi certification version: v7.0[0m
+[0;32mI (1511) wifi:config NVS flash: enabled[0m
+[0;32mI (1511) wifi:config nano formatting: disabled[0m
+[0;32mI (1521) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1521) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1531) wifi:Init management short buffer num: 32[0m
+[0;32mI (1531) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1531) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1541) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1541) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1551) wifi_init: rx ba win: 6[0m
+[0;32mI (1551) wifi_init: accept mbox: 6[0m
+[0;32mI (1551) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1561) wifi_init: udp mbox: 6[0m
+[0;32mI (1561) wifi_init: tcp mbox: 6[0m
+[0;32mI (1561) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1561) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1571) wifi_init: tcp mss: 1440[0m
+[0;32mI (1571) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1571) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1591) wifi:mode : softAP (f0:24:f9:57:70:e5)[0m
+[0;32mI (1601) wifi:Total power save buffer number: 16[0m
+[0;32mI (1601) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1601) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1611) main: [WiFi] AP pronto. SSID:ESP32_AP  IP:192.168.4.1[0m
+[0;32mI (1611) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1621) main: [WiFi] Porta envio (trajetória):5000  Porta recebimento (CSV):5001[0m
+[0;32mI (1631) main_task: Returned from app_main()[0m
+[0;32mI (1631) main: [BIN] Aguardando trajetória do Python...[0m
+[0;32mI (1631) main: [CSV] Aguardando Python na porta 5001...[0m
+[0;32mI (3621) main: [GAP] HornetBT encontrado! Conectando...[0m
+[0;33mW (3631) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[1;31mE (5141) BT_BTM: btm_sec_l2cap_access_req: (initiator) remote features unknown!!sec_flags:0x4090[0m
+
+[0;33mW (5141) BT_HCI: hcif conn complete: hdl 0x80, st 0x0[0m
+[0;33mW (5151) BT_L2CAP: l2c_fcr_adj_our_req_options (mode 3): ERROR: No FCR options set using BASIC mode[0m
+[0;33mW (5281) BT_APPL: new conn_srvc id:26, app_id:1[0m
+[0;32mI (8631) main: [BT] Conectado ao STM! Conexão permanecerá aberta.[0m
+[0;33mW (10491) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)[0m
+[0;33mW (10531) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (10531) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+[0;32mI (52401) wifi:new:<1,1>, old:<1,1>, ap:<1,1>, sta:<255,255>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (52401) wifi:station: 00:45:e2:95:1d:ab join, AID=1, bgn, 40U[0m
+[0;32mI (52461) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (56031) wifi:<ba-add>idx:2 (ifx:1, 00:45:e2:95:1d:ab), tid:0, ssn:104, winSize:64[0m
+[0;32mI (63941) main: [BIN] Recebendo 313 pontos do Python...[0m
+[0;32mI (63951) main: [BIN] OK! x[0]=12 y[0]=0 pwm[0]=3999[0m
+[0;32mI (63951) main:   [0] x=12 y=0 pwm=3999[0m
+[0;32mI (63951) main:   [1] x=32 y=0 pwm=3977[0m
+[0;32mI (63951) main:   [2] x=61 y=0 pwm=3982[0m
+[0;32mI (63951) main:   ... (307 omitidos) ...[0m
+[0;32mI (63961) main:   [310] x=81 y=-9 pwm=3999[0m
+[0;32mI (63961) main:   [311] x=112 y=-9 pwm=3999[0m
+[0;32mI (63961) main:   [312] x=141 y=-8 pwm=3999[0m
+[0;32mI (63971) main: Enviando 313 pontos ao STM...[0m
+[0;32mI (63971) main: [BT_SEND] total_points=313[0m
+[0;32mI (63981) main: [BT_SEND] [0] x=12 y=0 pwm=3999[0m
+[0;32mI (63981) main: [BT_SEND] [1] x=32 y=0 pwm=3977[0m
+[0;32mI (63981) main: [BT_SEND] [2] x=61 y=0 pwm=3982[0m
+[0;32mI (63991) main: [BT_SEND] [3] x=89 y=0 pwm=3996[0m
+[0;32mI (63991) main: [BT_SEND] [4] x=113 y=0 pwm=3993[0m
+[0;32mI (64001) main: [BT_SEND] [5] x=141 y=0 pwm=3959[0m
+[0;32mI (64001) main: [BT_SEND] [6] x=167 y=0 pwm=3907[0m
+[0;32mI (64011) main: [BT_SEND] [7] x=193 y=1 pwm=3000[0m
+[0;32mI (64011) main: [BT_SEND] [8] x=215 y=3 pwm=3000[0m
+[0;32mI (64021) main: [BT_SEND] [9] x=241 y=9 pwm=3000[0m
+[0;32mI (64021) main: [BT_SEND] [10] x=265 y=18 pwm=3000[0m
+[0;32mI (64021) main: [BT_SEND] [11] x=290 y=30 pwm=3000[0m
+[0;32mI (64031) main: [BT_SEND] [12] x=312 y=44 pwm=3000[0m
+[0;32mI (64031) main: [BT_SEND] [13] x=333 y=61 pwm=3000[0m
+[0;32mI (64041) main: [BT_SEND] [14] x=352 y=81 pwm=3000[0m
+[0;32mI (64041) main: [BT_SEND] [15] x=367 y=102 pwm=3000[0m
+[0;32mI (64051) main: [BT_SEND] [16] x=380 y=125 pwm=3000[0m
+[0;32mI (64051) main: [BT_SEND] [17] x=389 y=149 pwm=3000[0m
+[0;32mI (64061) main: [BT_SEND] [18] x=395 y=172 pwm=3000[0m
+[0;32mI (64061) main: [BT_SEND] [19] x=398 y=198 pwm=3000[0m
+[0;32mI (64071) main: [BT_SEND] [20] x=397 y=222 pwm=3000[0m
+[0;32mI (64071) main: [BT_SEND] [21] x=394 y=247 pwm=3009[0m
+[0;32mI (64071) main: [BT_SEND] [22] x=388 y=270 pwm=3002[0m
+[0;32mI (64081) main: [BT_SEND] [23] x=379 y=292 pwm=3006[0m
+[0;32mI (64081) main: [BT_SEND] [24] x=367 y=312 pwm=3004[0m
+[0;32mI (64091) main: [BT_SEND] [25] x=353 y=330 pwm=3003[0m
+[0;32mI (64091) main: [BT_SEND] [26] x=337 y=346 pwm=3003[0m
+[0;32mI (64101) main: [BT_SEND] [27] x=319 y=360 pwm=3007[0m
+[0;32mI (64101) main: [BT_SEND] [28] x=300 y=371 pwm=3019[0m
+[0;32mI (64111) main: [BT_SEND] [29] x=280 y=380 pwm=3057[0m
+[0;32mI (64111) main: [BT_SEND] [30] x=258 y=388 pwm=3117[0m
+[0;32mI (64121) main: [BT_SEND] [31] x=236 y=394 pwm=3206[0m
+[0;32mI (64121) main: [BT_SEND] [32] x=214 y=398 pwm=3409[0m
+[0;32mI (64121) main: [BT_SEND] [33] x=192 y=401 pwm=3400[0m
+[0;32mI (64131) main: [BT_SEND] [34] x=169 y=403 pwm=3536[0m
+[0;32mI (64131) main: [BT_SEND] [35] x=147 y=403 pwm=3663[0m
+[0;32mI (64141) main: [BT_SEND] [36] x=124 y=404 pwm=3770[0m
+[0;32mI (64141) main: [BT_SEND] [37] x=101 y=403 pwm=3851[0m
+[0;32mI (64151) main: [BT_SEND] [38] x=78 y=402 pwm=3908[0m
+[0;32mI (64151) main: [BT_SEND] [39] x=55 y=400 pwm=3946[0m
+[0;32mI (64161) main: [BT_SEND] [40] x=32 y=398 pwm=3970[0m
+[0;32mI (64161) main: [BT_SEND] [41] x=9 y=396 pwm=3985[0m
+[0;32mI (64171) main: [BT_SEND] [42] x=-14 y=394 pwm=3994[0m
+[0;32mI (64171) main: [BT_SEND] [43] x=-37 y=391 pwm=3999[0m
+[0;32mI (64181) main: [BT_SEND] [44] x=-61 y=389 pwm=3999[0m
+[0;32mI (64181) main: [BT_SEND] [45] x=-84 y=386 pwm=3993[0m
+[0;32mI (64181) main: [BT_SEND] [46] x=-108 y=384 pwm=3971[0m
+[0;32mI (64191) main: [BT_SEND] [47] x=-131 y=382 pwm=3918[0m
+[0;32mI (64191) main: [BT_SEND] [48] x=-154 y=380 pwm=3811[0m
+[0;32mI (64201) main: [BT_SEND] [49] x=-177 y=379 pwm=3000[0m
+[0;32mI (64201) main: [BT_SEND] [50] x=-198 y=379 pwm=3000[0m
+[0;32mI (64211) main: [BT_SEND] [51] x=-219 y=380 pwm=3000[0m
+[0;32mI (64211) main: [BT_SEND] [52] x=-244 y=383 pwm=3007[0m
+[0;32mI (64221) main: [BT_SEND] [53] x=-267 y=389 pwm=3002[0m
+[0;32mI (64221) main: [BT_SEND] [54] x=-286 y=398 pwm=3002[0m
+[0;32mI (64231) main: [BT_SEND] [55] x=-303 y=414 pwm=3002[0m
+[0;32mI (64231) main: [BT_SEND] [56] x=-311 y=433 pwm=3002[0m
+[0;32mI (64241) main: [BT_SEND] [57] x=-311 y=455 pwm=3002[0m
+[0;32mI (64241) main: [BT_SEND] [58] x=-300 y=477 pwm=3002[0m
+[0;32mI (64251) main: [BT_SEND] [59] x=-285 y=494 pwm=3002[0m
+[0;32mI (64251) main: [BT_SEND] [60] x=-265 y=509 pwm=3002[0m
+[0;32mI (64251) main: [BT_SEND] [61] x=-246 y=519 pwm=3030[0m
+[0;32mI (64261) main: [BT_SEND] [62] x=-226 y=528 pwm=3120[0m
+[0;32mI (64261) main: [BT_SEND] [63] x=-203 y=535 pwm=3275[0m
+[0;32mI (64271) main: [BT_SEND] [64] x=-179 y=541 pwm=3455[0m
+[0;32mI (64271) main: [BT_SEND] [65] x=-154 y=546 pwm=3619[0m
+[0;32mI (64281) main: [BT_SEND] [66] x=-128 y=550 pwm=3749[0m
+[0;32mI (64281) main: [BT_SEND] [67] x=-101 y=553 pwm=3841[0m
+[0;32mI (64291) main: [BT_SEND] [68] x=-74 y=556 pwm=3903[0m
+[0;32mI (64291) main: [BT_SEND] [69] x=-46 y=557 pwm=3942[0m
+[0;32mI (64301) main: [BT_SEND] [70] x=-19 y=559 pwm=3967[0m
+[0;32mI (64301) main: [BT_SEND] [71] x=7 y=560 pwm=3981[0m
+[0;32mI (64311) main: [BT_SEND] [72] x=34 y=560 pwm=3990[0m
+[0;32mI (64311) main: [BT_SEND] [73] x=61 y=561 pwm=3995[0m
+[0;32mI (64311) main: [BT_SEND] [74] x=87 y=561 pwm=3997[0m
+[0;32mI (64321) main: [BT_SEND] [75] x=113 y=561 pwm=3999[0m
+[0;32mI (64321) main: [BT_SEND] [76] x=138 y=561 pwm=3999[0m
+[0;32mI (64331) main: [BT_SEND] [77] x=164 y=561 pwm=3999[0m
+[0;32mI (64331) main: [BT_SEND] [78] x=189 y=561 pwm=3999[0m
+[0;32mI (64341) main: [BT_SEND] [79] x=213 y=561 pwm=3999[0m
+[0;32mI (64341) main: [BT_SEND] [80] x=238 y=561 pwm=3999[0m
+[0;32mI (64351) main: [BT_SEND] [81] x=262 y=561 pwm=3999[0m
+[0;32mI (64351) main: [BT_SEND] [82] x=287 y=561 pwm=3999[0m
+[0;32mI (64361) main: [BT_SEND] [83] x=311 y=561 pwm=3999[0m
+[0;32mI (64361) main: [BT_SEND] [84] x=335 y=561 pwm=3999[0m
+[0;32mI (64371) main: [BT_SEND] [85] x=359 y=561 pwm=3999[0m
+[0;32mI (64371) main: [BT_SEND] [86] x=382 y=561 pwm=3999[0m
+[0;32mI (64371) main: [BT_SEND] [87] x=405 y=561 pwm=3999[0m
+[0;32mI (64381) main: [BT_SEND] [88] x=428 y=560 pwm=3999[0m
+[0;32mI (64381) main: [BT_SEND] [89] x=451 y=560 pwm=3999[0m
+[0;32mI (64391) main: [BT_SEND] [90] x=473 y=560 pwm=3999[0m
+[0;32mI (64391) main: [BT_SEND] [91] x=496 y=559 pwm=3999[0m
+[0;32mI (64401) main: [BT_SEND] [92] x=518 y=559 pwm=3998[0m
+[0;32mI (64401) main: [BT_SEND] [93] x=541 y=559 pwm=3996[0m
+[0;32mI (64411) main: [BT_SEND] [94] x=564 y=558 pwm=3993[0m
+[0;32mI (64411) main: [BT_SEND] [95] x=588 y=557 pwm=3985[0m
+[0;32mI (64421) main: [BT_SEND] [96] x=611 y=557 pwm=3970[0m
+[0;32mI (64421) main: [BT_SEND] [97] x=635 y=555 pwm=3944[0m
+[0;32mI (64421) main: [BT_SEND] [98] x=659 y=554 pwm=3901[0m
+[0;32mI (64431) main: [BT_SEND] [99] x=683 y=552 pwm=3834[0m
+[0;32mI (64431) main: [BT_SEND] [100] x=706 y=550 pwm=3741[0m
+[0;32mI (64441) main: [BT_SEND] [101] x=729 y=546 pwm=3623[0m
+[0;32mI (64441) main: [BT_SEND] [102] x=751 y=542 pwm=3487[0m
+[0;32mI (64451) main: [BT_SEND] [103] x=773 y=538 pwm=3347[0m
+[0;32mI (64451) main: [BT_SEND] [104] x=793 y=532 pwm=3000[0m
+[0;32mI (64461) main: [BT_SEND] [105] x=813 y=525 pwm=3000[0m
+[0;32mI (64461) main: [BT_SEND] [106] x=832 y=516 pwm=3000[0m
+[0;32mI (64471) main: [BT_SEND] [107] x=854 y=504 pwm=3005[0m
+[0;32mI (64471) main: [BT_SEND] [108] x=873 y=489 pwm=3002[0m
+[0;32mI (64481) main: [BT_SEND] [109] x=889 y=472 pwm=3002[0m
+[0;32mI (64481) main: [BT_SEND] [110] x=900 y=454 pwm=3002[0m
+[0;32mI (64491) main: [BT_SEND] [111] x=906 y=434 pwm=3002[0m
+[0;32mI (64491) main: [BT_SEND] [112] x=907 y=409 pwm=3002[0m
+[0;32mI (64501) main: [BT_SEND] [113] x=903 y=389 pwm=3002[0m
+[0;32mI (64501) main: [BT_SEND] [114] x=894 y=370 pwm=3002[0m
+[0;32mI (64501) main: [BT_SEND] [115] x=881 y=350 pwm=3011[0m
+[0;32mI (64511) main: [BT_SEND] [116] x=865 y=332 pwm=3183[0m
+[0;32mI (64511) main: [BT_SEND] [117] x=846 y=314 pwm=3657[0m
+[0;32mI (64521) main: [BT_SEND] [118] x=831 y=300 pwm=3949[0m
+[0;32mI (64521) main: [BT_SEND] [119] x=815 y=286 pwm=3980[0m
+[0;32mI (64531) main: [BT_SEND] [120] x=800 y=272 pwm=3000[0m
+[0;32mI (64531) main: [BT_SEND] [121] x=785 y=258 pwm=3000[0m
+[0;32mI (64541) main: [BT_SEND] [122] x=771 y=244 pwm=3000[0m
+[0;32mI (64541) main: [BT_SEND] [123] x=754 y=224 pwm=3020[0m
+[0;32mI (64551) main: [BT_SEND] [124] x=741 y=203 pwm=3002[0m
+[0;32mI (64551) main: [BT_SEND] [125] x=732 y=181 pwm=3002[0m
+[0;32mI (64561) main: [BT_SEND] [126] x=727 y=159 pwm=3002[0m
+[0;32mI (64561) main: [BT_SEND] [127] x=727 y=137 pwm=3002[0m
+[0;32mI (64571) main: [BT_SEND] [128] x=732 y=116 pwm=3002[0m
+[0;32mI (64571) main: [BT_SEND] [129] x=742 y=96 pwm=3002[0m
+[0;32mI (64571) main: [BT_SEND] [130] x=756 y=77 pwm=3002[0m
+[0;32mI (64581) main: [BT_SEND] [131] x=775 y=61 pwm=3003[0m
+[0;32mI (64581) main: [BT_SEND] [132] x=796 y=46 pwm=3024[0m
+[0;32mI (64591) main: [BT_SEND] [133] x=815 y=37 pwm=3067[0m
+[0;32mI (64591) main: [BT_SEND] [134] x=834 y=28 pwm=3146[0m
+[0;32mI (64601) main: [BT_SEND] [135] x=856 y=21 pwm=3263[0m
+[0;32mI (64601) main: [BT_SEND] [136] x=879 y=15 pwm=3404[0m
+[0;32mI (64611) main: [BT_SEND] [137] x=902 y=10 pwm=3544[0m
+[0;32mI (64611) main: [BT_SEND] [138] x=927 y=7 pwm=3659[0m
+[0;32mI (64621) main: [BT_SEND] [139] x=953 y=4 pwm=3741[0m
+[0;32mI (64621) main: [BT_SEND] [140] x=979 y=2 pwm=3790[0m
+[0;32mI (64631) main: [BT_SEND] [141] x=1006 y=1 pwm=3811[0m
+[0;32mI (64631) main: [BT_SEND] [142] x=1032 y=0 pwm=3810[0m
+[0;32mI (64631) main: [BT_SEND] [143] x=1059 y=1 pwm=3788[0m
+[0;32mI (64641) main: [BT_SEND] [144] x=1085 y=2 pwm=3747[0m
+[0;32mI (64641) main: [BT_SEND] [145] x=1111 y=4 pwm=3692[0m
+[0;32mI (64651) main: [BT_SEND] [146] x=1137 y=8 pwm=3630[0m
+[0;32mI (64651) main: [BT_SEND] [147] x=1163 y=12 pwm=3568[0m
+[0;32mI (64661) main: [BT_SEND] [148] x=1188 y=18 pwm=3514[0m
+[0;32mI (64661) main: [BT_SEND] [149] x=1214 y=25 pwm=3472[0m
+[0;32mI (64671) main: [BT_SEND] [150] x=1239 y=33 pwm=3441[0m
+[0;32mI (64671) main: [BT_SEND] [151] x=1264 y=43 pwm=3420[0m
+[0;32mI (64681) main: [BT_SEND] [152] x=1288 y=55 pwm=3406[0m
+[0;32mI (64681) main: [BT_SEND] [153] x=1312 y=68 pwm=3397[0m
+[0;32mI (64691) main: [BT_SEND] [154] x=1335 y=83 pwm=3390[0m
+[0;32mI (64691) main: [BT_SEND] [155] x=1357 y=100 pwm=3383[0m
+[0;32mI (64691) main: [BT_SEND] [156] x=1378 y=117 pwm=3376[0m
+[0;32mI (64701) main: [BT_SEND] [157] x=1397 y=137 pwm=3367[0m
+[0;32mI (64701) main: [BT_SEND] [158] x=1416 y=157 pwm=3356[0m
+[0;32mI (64711) main: [BT_SEND] [159] x=1432 y=179 pwm=3341[0m
+[0;32mI (64711) main: [BT_SEND] [160] x=1448 y=201 pwm=3324[0m
+[0;32mI (64721) main: [BT_SEND] [161] x=1461 y=225 pwm=3306[0m
+[0;32mI (64721) main: [BT_SEND] [162] x=1473 y=249 pwm=3287[0m
+[0;32mI (64731) main: [BT_SEND] [163] x=1482 y=273 pwm=3270[0m
+[0;32mI (64731) main: [BT_SEND] [164] x=1490 y=298 pwm=3259[0m
+[0;32mI (64741) main: [BT_SEND] [165] x=1496 y=324 pwm=3254[0m
+[0;32mI (64741) main: [BT_SEND] [166] x=1500 y=350 pwm=3256[0m
+[0;32mI (64751) main: [BT_SEND] [167] x=1502 y=375 pwm=3267[0m
+[0;32mI (64751) main: [BT_SEND] [168] x=1502 y=401 pwm=3282[0m
+[0;32mI (64761) main: [BT_SEND] [169] x=1501 y=427 pwm=3300[0m
+[0;32mI (64761) main: [BT_SEND] [170] x=1497 y=453 pwm=3315[0m
+[0;32mI (64771) main: [BT_SEND] [171] x=1492 y=478 pwm=3326[0m
+[0;32mI (64771) main: [BT_SEND] [172] x=1485 y=503 pwm=3330[0m
+[0;32mI (64781) main: [BT_SEND] [173] x=1477 y=527 pwm=3327[0m
+[0;32mI (64781) main: [BT_SEND] [174] x=1467 y=550 pwm=3322[0m
+[0;32mI (64791) main: [BT_SEND] [175] x=1455 y=573 pwm=3316[0m
+[0;32mI (64791) main: [BT_SEND] [176] x=1442 y=594 pwm=3312[0m
+[0;32mI (64801) main: [BT_SEND] [177] x=1428 y=615 pwm=3313[0m
+[0;32mI (64801) main: [BT_SEND] [178] x=1412 y=635 pwm=3317[0m
+[0;32mI (64801) main: [BT_SEND] [179] x=1396 y=654 pwm=3323[0m
+[0;32mI (64811) main: [BT_SEND] [180] x=1377 y=671 pwm=3330[0m
+[0;32mI (64811) main: [BT_SEND] [181] x=1358 y=688 pwm=3336[0m
+[0;32mI (64821) main: [BT_SEND] [182] x=1338 y=703 pwm=3344[0m
+[0;32mI (64821) main: [BT_SEND] [183] x=1316 y=717 pwm=3355[0m
+[0;32mI (64831) main: [BT_SEND] [184] x=1294 y=729 pwm=3373[0m
+[0;32mI (64831) main: [BT_SEND] [185] x=1271 y=740 pwm=3403[0m
+[0;32mI (64841) main: [BT_SEND] [186] x=1247 y=750 pwm=3447[0m
+[0;32mI (64841) main: [BT_SEND] [187] x=1222 y=759 pwm=3506[0m
+[0;32mI (64851) main: [BT_SEND] [188] x=1196 y=766 pwm=3578[0m
+[0;32mI (64851) main: [BT_SEND] [189] x=1170 y=772 pwm=3657[0m
+[0;32mI (64861) main: [BT_SEND] [190] x=1144 y=777 pwm=3736[0m
+[0;32mI (64861) main: [BT_SEND] [191] x=1117 y=781 pwm=3807[0m
+[0;32mI (64871) main: [BT_SEND] [192] x=1089 y=784 pwm=3866[0m
+[0;32mI (64871) main: [BT_SEND] [193] x=1062 y=786 pwm=3911[0m
+[0;32mI (64881) main: [BT_SEND] [194] x=1034 y=788 pwm=3943[0m
+[0;32mI (64881) main: [BT_SEND] [195] x=1006 y=790 pwm=3965[0m
+[0;32mI (64891) main: [BT_SEND] [196] x=977 y=791 pwm=3979[0m
+[0;32mI (64891) main: [BT_SEND] [197] x=949 y=792 pwm=3988[0m
+[0;32mI (64901) main: [BT_SEND] [198] x=920 y=792 pwm=3993[0m
+[0;32mI (64901) main: [BT_SEND] [199] x=892 y=792 pwm=3996[0m
+[0;32mI (64901) main: [BT_SEND] [200] x=864 y=793 pwm=3998[0m
+[0;32mI (64911) main: [BT_SEND] [201] x=835 y=793 pwm=3999[0m
+[0;32mI (64911) main: [BT_SEND] [202] x=807 y=793 pwm=3999[0m
+[0;32mI (64921) main: [BT_SEND] [203] x=779 y=793 pwm=3999[0m
+[0;32mI (64921) main: [BT_SEND] [204] x=752 y=793 pwm=3999[0m
+[0;32mI (64931) main: [BT_SEND] [205] x=724 y=793 pwm=3999[0m
+[0;32mI (64931) main: [BT_SEND] [206] x=698 y=792 pwm=3999[0m
+[0;32mI (64941) main: [BT_SEND] [207] x=671 y=792 pwm=4000[0m
+[0;32mI (64941) main: [BT_SEND] [208] x=645 y=792 pwm=4000[0m
+[0;32mI (64951) main: [BT_SEND] [209] x=619 y=792 pwm=4000[0m
+[0;32mI (64951) main: [BT_SEND] [210] x=594 y=792 pwm=4000[0m
+[0;32mI (64961) main: [BT_SEND] [211] x=569 y=792 pwm=4000[0m
+[0;32mI (64961) main: [BT_SEND] [212] x=544 y=792 pwm=4000[0m
+[0;32mI (64971) main: [BT_SEND] [213] x=519 y=791 pwm=4000[0m
+[0;32mI (64971) main: [BT_SEND] [214] x=494 y=791 pwm=4000[0m
+[0;32mI (64971) main: [BT_SEND] [215] x=469 y=791 pwm=4000[0m
+[0;32mI (64981) main: [BT_SEND] [216] x=444 y=791 pwm=4000[0m
+[0;32mI (64981) main: [BT_SEND] [217] x=418 y=791 pwm=4000[0m
+[0;32mI (64991) main: [BT_SEND] [218] x=393 y=791 pwm=4000[0m
+[0;32mI (64991) main: [BT_SEND] [219] x=367 y=791 pwm=4000[0m
+[0;32mI (65001) main: [BT_SEND] [220] x=341 y=791 pwm=4000[0m
+[0;32mI (65001) main: [BT_SEND] [221] x=314 y=791 pwm=4000[0m
+[0;32mI (65011) main: [BT_SEND] [222] x=287 y=790 pwm=4000[0m
+[0;32mI (65011) main: [BT_SEND] [223] x=261 y=790 pwm=4000[0m
+[0;32mI (65021) main: [BT_SEND] [224] x=234 y=790 pwm=4000[0m
+[0;32mI (65021) main: [BT_SEND] [225] x=207 y=790 pwm=3999[0m
+[0;32mI (65031) main: [BT_SEND] [226] x=180 y=790 pwm=3999[0m
+[0;32mI (65031) main: [BT_SEND] [227] x=153 y=790 pwm=3999[0m
+[0;32mI (65041) main: [BT_SEND] [228] x=126 y=790 pwm=4000[0m
+[0;32mI (65041) main: [BT_SEND] [229] x=100 y=789 pwm=4000[0m
+[0;32mI (65051) main: [BT_SEND] [230] x=73 y=789 pwm=4000[0m
+[0;32mI (65051) main: [BT_SEND] [231] x=46 y=789 pwm=4000[0m
+[0;32mI (65051) main: [BT_SEND] [232] x=19 y=789 pwm=4000[0m
+[0;32mI (65061) main: [BT_SEND] [233] x=-7 y=788 pwm=4000[0m
+[0;32mI (65061) main: [BT_SEND] [234] x=-33 y=788 pwm=4000[0m
+[0;32mI (65071) main: [BT_SEND] [235] x=-60 y=788 pwm=4000[0m
+[0;32mI (65071) main: [BT_SEND] [236] x=-86 y=788 pwm=4000[0m
+[0;32mI (65081) main: [BT_SEND] [237] x=-112 y=787 pwm=3999[0m
+[0;32mI (65081) main: [BT_SEND] [238] x=-138 y=787 pwm=3999[0m
+[0;32mI (65091) main: [BT_SEND] [239] x=-164 y=787 pwm=4000[0m
+[0;32mI (65091) main: [BT_SEND] [240] x=-190 y=787 pwm=4000[0m
+[0;32mI (65101) main: [BT_SEND] [241] x=-216 y=787 pwm=4000[0m
+[0;32mI (65101) main: [BT_SEND] [242] x=-242 y=787 pwm=3999[0m
+[0;32mI (65111) main: [BT_SEND] [243] x=-268 y=787 pwm=3999[0m
+[0;32mI (65111) main: [BT_SEND] [244] x=-295 y=786 pwm=3996[0m
+[0;32mI (65121) main: [BT_SEND] [245] x=-321 y=786 pwm=3991[0m
+[0;32mI (65121) main: [BT_SEND] [246] x=-348 y=785 pwm=3979[0m
+[0;32mI (65131) main: [BT_SEND] [247] x=-375 y=785 pwm=3955[0m
+[0;32mI (65131) main: [BT_SEND] [248] x=-402 y=783 pwm=3914[0m
+[0;32mI (65131) main: [BT_SEND] [249] x=-429 y=782 pwm=3847[0m
+[0;32mI (65141) main: [BT_SEND] [250] x=-455 y=779 pwm=3747[0m
+[0;32mI (65141) main: [BT_SEND] [251] x=-481 y=776 pwm=3617[0m
+[0;32mI (65151) main: [BT_SEND] [252] x=-507 y=771 pwm=3466[0m
+[0;32mI (65151) main: [BT_SEND] [253] x=-531 y=766 pwm=3318[0m
+[0;32mI (65161) main: [BT_SEND] [254] x=-555 y=759 pwm=3197[0m
+[0;32mI (65161) main: [BT_SEND] [255] x=-577 y=750 pwm=3114[0m
+[0;32mI (65171) main: [BT_SEND] [256] x=-598 y=739 pwm=3066[0m
+[0;32mI (65171) main: [BT_SEND] [257] x=-618 y=727 pwm=3042[0m
+[0;32mI (65181) main: [BT_SEND] [258] x=-637 y=713 pwm=3032[0m
+[0;32mI (65181) main: [BT_SEND] [259] x=-653 y=698 pwm=3031[0m
+[0;32mI (65191) main: [BT_SEND] [260] x=-668 y=680 pwm=3040[0m
+[0;32mI (65191) main: [BT_SEND] [261] x=-682 y=661 pwm=3062[0m
+[0;32mI (65201) main: [BT_SEND] [262] x=-693 y=641 pwm=3106[0m
+[0;32mI (65201) main: [BT_SEND] [263] x=-704 y=619 pwm=3180[0m
+[0;32mI (65211) main: [BT_SEND] [264] x=-712 y=595 pwm=3283[0m
+[0;32mI (65211) main: [BT_SEND] [265] x=-719 y=571 pwm=3403[0m
+[0;32mI (65221) main: [BT_SEND] [266] x=-725 y=546 pwm=3519[0m
+[0;32mI (65221) main: [BT_SEND] [267] x=-729 y=519 pwm=3614[0m
+[0;32mI (65231) main: [BT_SEND] [268] x=-732 y=493 pwm=3681[0m
+[0;32mI (65231) main: [BT_SEND] [269] x=-735 y=466 pwm=3719[0m
+[0;32mI (65241) main: [BT_SEND] [270] x=-736 y=438 pwm=3730[0m
+[0;32mI (65241) main: [BT_SEND] [271] x=-736 y=410 pwm=3720[0m
+[0;32mI (65241) main: [BT_SEND] [272] x=-735 y=382 pwm=3690[0m
+[0;32mI (65251) main: [BT_SEND] [273] x=-732 y=354 pwm=3645[0m
+[0;32mI (65251) main: [BT_SEND] [274] x=-729 y=326 pwm=3590[0m
+[0;32mI (65261) main: [BT_SEND] [275] x=-724 y=299 pwm=3531[0m
+[0;32mI (65261) main: [BT_SEND] [276] x=-718 y=271 pwm=3474[0m
+[0;32mI (65271) main: [BT_SEND] [277] x=-710 y=245 pwm=3419[0m
+[0;32mI (65271) main: [BT_SEND] [278] x=-700 y=218 pwm=3369[0m
+[0;32mI (65281) main: [BT_SEND] [279] x=-688 y=193 pwm=3550[0m
+[0;32mI (65281) main: [BT_SEND] [280] x=-676 y=168 pwm=3299[0m
+[0;32mI (65291) main: [BT_SEND] [281] x=-661 y=145 pwm=3264[0m
+[0;32mI (65291) main: [BT_SEND] [282] x=-644 y=123 pwm=3230[0m
+[0;32mI (65301) main: [BT_SEND] [283] x=-626 y=102 pwm=3206[0m
+[0;32mI (65301) main: [BT_SEND] [284] x=-607 y=83 pwm=3190[0m
+[0;32mI (65311) main: [BT_SEND] [285] x=-585 y=65 pwm=3185[0m
+[0;32mI (65311) main: [BT_SEND] [286] x=-562 y=50 pwm=3171[0m
+[0;32mI (65321) main: [BT_SEND] [287] x=-538 y=36 pwm=3195[0m
+[0;32mI (65321) main: [BT_SEND] [288] x=-512 y=25 pwm=3244[0m
+[0;32mI (65331) main: [BT_SEND] [289] x=-486 y=16 pwm=3403[0m
+[0;32mI (65331) main: [BT_SEND] [290] x=-458 y=8 pwm=3499[0m
+[0;32mI (65331) main: [BT_SEND] [291] x=-430 y=2 pwm=3578[0m
+[0;32mI (65341) main: [BT_SEND] [292] x=-402 y=-1 pwm=3717[0m
+[0;32mI (65341) main: [BT_SEND] [293] x=-373 y=-4 pwm=3723[0m
+[0;32mI (65351) main: [BT_SEND] [294] x=-344 y=-7 pwm=3889[0m
+[0;32mI (65351) main: [BT_SEND] [295] x=-315 y=-8 pwm=3964[0m
+[0;32mI (65361) main: [BT_SEND] [296] x=-288 y=-9 pwm=3939[0m
+[0;32mI (65361) main: [BT_SEND] [297] x=-259 y=-10 pwm=3992[0m
+[0;32mI (65371) main: [BT_SEND] [298] x=-231 y=-10 pwm=3998[0m
+[0;32mI (65371) main: [BT_SEND] [299] x=-202 y=-11 pwm=3984[0m
+[0;32mI (65381) main: [BT_SEND] [300] x=-181 y=-11 pwm=3998[0m
+[0;32mI (65381) main: [BT_SEND] [301] x=-152 y=-11 pwm=3999[0m
+[0;32mI (65391) main: [BT_SEND] [302] x=-122 y=-11 pwm=3999[0m
+[0;32mI (65391) main: [BT_SEND] [303] x=-102 y=-10 pwm=3999[0m
+[0;32mI (65401) main: [BT_SEND] [304] x=-73 y=-10 pwm=3999[0m
+[0;32mI (65401) main: [BT_SEND] [305] x=-51 y=-10 pwm=4000[0m
+[0;32mI (65411) main: [BT_SEND] [306] x=-23 y=-10 pwm=3998[0m
+[0;32mI (65411) main: [BT_SEND] [307] x=3 y=-10 pwm=3999[0m
+[0;32mI (65411) main: [BT_SEND] [308] x=30 y=-9 pwm=3999[0m
+[0;32mI (65421) main: [BT_SEND] [309] x=58 y=-9 pwm=3990[0m
+[0;32mI (65421) main: [BT_SEND] [310] x=81 y=-9 pwm=3999[0m
+[0;32mI (65431) main: [BT_SEND] [311] x=112 y=-9 pwm=3999[0m
+[0;32mI (65431) main: [BT_SEND] [312] x=141 y=-8 pwm=3999[0m
+[0;32mI (65481) main: Envio ao STM concluído.[0m
+[0;32mI (65491) main: [BIN] Aguardando trajetória do Python...[0m
+[0;33mW (70691) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)[0m
+[0;33mW (70691) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (70691) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m

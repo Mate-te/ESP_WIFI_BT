@@ -1,0 +1,275 @@
+Command: C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe C:\esp\v6.0.1\esp-idf\tools/idf_monitor.py -p COM5 -b 115200 --toolchain-prefix xtensa-esp32-elf- --target esp32 --revision 0 C:\Users\mateu\Documents\Projetos\ESP\meu_projeto\build\hello_world.elf C:\Users\mateu\Documents\Projetos\ESP\meu_projeto\build\bootloader\bootloader.elf --force-color -m 'C:\Espressif\tools\python\v6.0.1\venv\Scripts\python.exe' 'C:\esp\v6.0.1\esp-idf\tools\idf.py'
+ets Jul 29 2019 12:21:46
+
+rst:0x1 (POWERON_RESET),boot:0x13 (SPI_FAST_FLASH_BOOT)
+configsip: 0, SPIWP:0xee
+clk_drv:0x00,q_drv:0x00,d_drv:0x00,cs0_drv:0x00,hd_drv:0x00,wp_drv:0x00
+mode:DIO, clock div:2
+load:0x3fff0040,len:6272
+load:0x40078000,len:15848
+load:0x40080400,len:3920
+entry 0x40080644
+[0;32mI (27) boot: ESP-IDF v6.0.1 2nd stage bootloader[0m
+[0;32mI (27) boot: compile time Jun 15 2026 15:47:06[0m
+[0;32mI (28) boot: Multicore bootloader[0m
+[0;32mI (29) boot: chip revision: v3.1[0m
+[0;32mI (32) boot.esp32: SPI Speed      : 40MHz[0m
+[0;32mI (35) boot.esp32: SPI Mode       : DIO[0m
+[0;32mI (39) boot.esp32: SPI Flash Size : 4MB[0m
+[0;32mI (42) boot: Enabling RNG early entropy source...[0m
+[0;32mI (47) boot: Partition Table:[0m
+[0;32mI (49) boot: ## Label            Usage          Type ST Offset   Length[0m
+[0;32mI (56) boot:  0 nvs              WiFi data        01 02 00009000 00005000[0m
+[0;32mI (62) boot:  1 otadata          OTA data         01 00 0000e000 00002000[0m
+[0;32mI (69) boot:  2 app0             factory app      00 00 00010000 00300000[0m
+[0;32mI (75) boot:  3 spiffs           Unknown data     01 82 00310000 000f0000[0m
+[0;32mI (82) boot: End of partition table[0m
+[0;32mI (85) boot: Defaulting to factory image[0m
+[0;32mI (89) esp_image: segment 0: paddr=00010020 vaddr=3f400020 size=3467ch (214652) map[0m
+[0;32mI (173) esp_image: segment 1: paddr=000446a4 vaddr=3ffbdb60 size=05fa4h ( 24484) load[0m
+[0;32mI (183) esp_image: segment 2: paddr=0004a650 vaddr=40080000 size=059c8h ( 22984) load[0m
+[0;32mI (192) esp_image: segment 3: paddr=00050020 vaddr=400d0020 size=fa8fch (1026300) map[0m
+[0;32mI (558) esp_image: segment 4: paddr=0014a924 vaddr=400859c8 size=1a2c4h (107204) load[0m
+[0;32mI (602) esp_image: segment 5: paddr=00164bf0 vaddr=50000000 size=00028h (    40) load[0m
+[0;32mI (618) boot: Loaded app from partition at offset 0x10000[0m
+[0;32mI (618) boot: Disabling RNG early entropy source...[0m
+[0;32mI (629) cpu_start: Multicore app[0m
+[0;32mI (637) cpu_start: GPIO 3 and 1 are used as console UART I/O pins[0m
+[0;32mI (637) cpu_start: Pro cpu start user code[0m
+[0;32mI (637) cpu_start: cpu freq: 160000000 Hz[0m
+[0;32mI (639) app_init: Application information:[0m
+[0;32mI (643) app_init: Project name:     hello_world[0m
+[0;32mI (647) app_init: App version:      6b2eab3-dirty[0m
+[0;32mI (652) app_init: Compile time:     Jun 15 2026 15:45:03[0m
+[0;32mI (657) app_init: ELF file SHA256:  49609d516...[0m
+[0;32mI (661) app_init: ESP-IDF:          v6.0.1[0m
+[0;32mI (665) efuse_init: Min chip rev:     v0.0[0m
+[0;32mI (669) efuse_init: Max chip rev:     v3.99 [0m
+[0;32mI (673) efuse_init: Chip rev:         v3.1[0m
+[0;32mI (677) heap_init: Initializing. RAM available for dynamic allocation:[0m
+[0;32mI (683) heap_init: At 3FFAFF10 len 000000F0 (0 KiB): DRAM[0m
+[0;32mI (688) heap_init: At 3FFB6388 len 00001C78 (7 KiB): DRAM[0m
+[0;32mI (693) heap_init: At 3FFB9A20 len 00004108 (16 KiB): DRAM[0m
+[0;32mI (698) heap_init: At 3FFCF150 len 00010EB0 (67 KiB): DRAM[0m
+[0;32mI (703) heap_init: At 3FFE0440 len 00003AE0 (14 KiB): D/IRAM[0m
+[0;32mI (709) heap_init: At 3FFE4350 len 0001BCB0 (111 KiB): D/IRAM[0m
+[0;32mI (714) heap_init: At 4009FC8C len 00000374 (0 KiB): IRAM[0m
+[0;32mI (721) spi_flash: detected chip: generic[0m
+[0;32mI (723) spi_flash: flash io: dio[0m
+[0;32mI (727) coexist: coex firmware version: b00e8cb[0m
+[0;32mI (731) main_task: Started on CPU0[0m
+[0;32mI (741) main_task: Calling app_main()[0m
+[0;32mI (761) BTDM_INIT: BT controller compile version [a5d37fe][0m
+[0;32mI (761) BTDM_INIT: Using main XTAL as clock source[0m
+[0;32mI (771) BTDM_INIT: Bluetooth MAC: f0:24:f9:57:70:e6[0m
+[0;32mI (771) phy_init: phy_version 4863,a3a4459,Oct 28 2025,14:30:06[0m
+[0;32mI (861) phy_init: Saving new calibration data due to checksum failure or outdated calibration data, mode(0)[0m
+[0;32mI (1471) main: [BT] SPP pronto. Buscando HornetBT...[0m
+[0;32mI (1481) main: [BT] init concluído![0m
+[0;32mI (1501) wifi:wifi driver task: 3ffe3b90, prio:23, stack:6656, core=0[0m
+[0;32mI (1511) wifi:wifi firmware version: b37c951[0m
+[0;32mI (1511) wifi:wifi certification version: v7.0[0m
+[0;32mI (1511) wifi:config NVS flash: enabled[0m
+[0;32mI (1511) wifi:config nano formatting: disabled[0m
+[0;32mI (1521) wifi:Init data frame dynamic rx buffer num: 32[0m
+[0;32mI (1521) wifi:Init static rx mgmt buffer num: 5[0m
+[0;32mI (1531) wifi:Init management short buffer num: 32[0m
+[0;32mI (1531) wifi:Init dynamic tx buffer num: 32[0m
+[0;32mI (1531) wifi:Init static rx buffer size: 1600[0m
+[0;32mI (1541) wifi:Init static rx buffer num: 10[0m
+[0;32mI (1541) wifi:Init dynamic rx buffer num: 32[0m
+[0;32mI (1551) wifi_init: rx ba win: 6[0m
+[0;32mI (1551) wifi_init: accept mbox: 6[0m
+[0;32mI (1551) wifi_init: tcpip mbox: 32[0m
+[0;32mI (1561) wifi_init: udp mbox: 6[0m
+[0;32mI (1561) wifi_init: tcp mbox: 6[0m
+[0;32mI (1561) wifi_init: tcp tx win: 5760[0m
+[0;32mI (1561) wifi_init: tcp rx win: 5760[0m
+[0;32mI (1571) wifi_init: tcp mss: 1440[0m
+[0;32mI (1571) wifi_init: WiFi IRAM OP enabled[0m
+[0;32mI (1571) wifi_init: WiFi RX IRAM OP enabled[0m
+[0;32mI (1591) wifi:mode : softAP (f0:24:f9:57:70:e5)[0m
+[0;32mI (1601) wifi:Total power save buffer number: 16[0m
+[0;32mI (1601) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1601) wifi:Init max length of beacon: 752/752[0m
+[0;32mI (1611) main: [WiFi] AP pronto. SSID:ESP32_AP  IP:192.168.4.1[0m
+[0;32mI (1611) esp_netif_lwip: DHCP server started on interface WIFI_AP_DEF with IP: 192.168.4.1[0m
+[0;32mI (1621) main: [WiFi] Porta envio (trajetória):5000  Porta recebimento (CSV):5001[0m
+[0;32mI (1631) main: [BIN] Aguardando trajetória do Python...[0m
+[0;32mI (1631) main: [CSV] Aguardando Python na porta 5001...[0m
+[0;32mI (1641) main_task: Returned from app_main()[0m
+[0;32mI (5001) main: [GAP] HornetBT encontrado! Conectando...[0m
+[0;33mW (5011) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[1;31mE (6401) BT_BTM: btm_sec_l2cap_access_req: (initiator) remote features unknown!!sec_flags:0x4090[0m
+
+[0;33mW (6401) BT_HCI: hcif conn complete: hdl 0x80, st 0x0[0m
+[0;33mW (6421) BT_L2CAP: l2c_fcr_adj_our_req_options (mode 3): ERROR: No FCR options set using BASIC mode[0m
+[0;33mW (6551) BT_APPL: new conn_srvc id:26, app_id:1[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (10011) main: [BT] Conectado ao STM! Conexão permanecerá aberta.
+[0;33mW (11751) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)[0m
+[0;33mW (11771) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (11771) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556W (87381) BT_RFCOMM: port_rfc_closed RFCOMM connection in server:0 state 2 closed: Peer connection failed (res: 16)
+[0;33mW (87391) BT_HCI: hcif disc complete: hdl 0x80, rsn 0x8 dev_find 1[0m
+[0;33mW (87391) main: [BT] STM desconectou. Rebuscando...[0m
+[0;32mI (87541) main: [GAP] HornetBT encontrado! Conectando...[0m
+[0;33mW (87551) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (89021) BT_HCI: hcif conn complete: hdl 0x80, st 0x0[0m
+[0;33mW (89031) BT_L2CAP: l2c_fcr_adj_our_req_options (mode 3): ERROR: No FCR options set using BASIC mode[0m
+[0;33mW (89161) BT_APPL: new conn_srvc id:26, app_id:1[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (92551) main: [BT] Conectado ao STM! Conexão permanecerá aberta.
+[0;33mW (94361) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)[0m
+[0;33mW (94381) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (94381) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556I (130641) main: [CSV] BT_START:12724
+[0;32mI (130851) main: [CSV] N;t;x;y;θ;v;ω;d;ef;Δef;of;ei;Δei;oi;dl;dr;el;er;fp;s1;s2;s3;s4;s5;s6;s7;s8;s9;s10;s11;s12;s13;ld;rd;[0m
+[0;32mI (130971) main: [CSV] 0;39937;0.000;0.000;-0.001;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (131181) main: [CSV] 1;39988;0.000;0.000;-0.001;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (131411) main: [CSV] 2;40038;0.000;0.000;-0.001;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;1;[0m
+[0;32mI (131631) main: [CSV] 3;40089;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (131721) main: [CSV] 4;40139;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (131951) main: [CSV] 5;40189;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (132161) main: [CSV] 6;40240;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;1;[0m
+[0;32mI (132391) main: [CSV] 7;40290;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1ASSERT_WARN(1 8), in lc_task.c at line 1556.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (132501) main: [CSV] 8;40341;0.000;0.000;-0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;1;[0m
+[0;32mI (132711) main: [CSV] 9;40391;0.000;0.000;-0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;1;[0m
+[0;32mI (132931) main: [CSV] 10;40441;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;1;[0m
+[0;32mI (133141) main: [CSV] 11;40492;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;1;[0m
+[0;32mI (133351) main: [CSV] 12;40542;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (133461) main: [CSV] 13;40593;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (133681) main: [CSV] 14;40643;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (133891) main: [CSV] 15;40693;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (134101) main: [CSV] 16;40744;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (134331) main: [CSV] 17;40794;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (134441) main: [CSV] 18;40845;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (134651) main: [CSV] 19;40895;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;443.403;1.000;1.000;1.000;0.570;0.000;0.332;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (134871) main: [CSV] 20;40945;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;1800.000;1.000;0.000;0.331;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (135081) main: [CSV] 21;40996;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;
+[0;32mI (135191) main: [CSV] 22;41046;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (135401) main: [CSV] 23;41097;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;852.456;1.000;0.577;0.000;0.470;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (135631) main: [CSV] 24;41147;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;73.387;1.000;1.000;1.000;1.000;1.000;0.000;0.000;0.626;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (135841) main: [CSV] 25;41197;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-709.788;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.710;0.000;0.290;1.000;1.000;0;0;[0m
+[0;32mI (136051) main: [CSV] 26;41248;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.285;0.444;0;0;[0m
+[0;32mI (136171) main: [CSV] 27;41298;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.702;0.279;0;0;[0m
+[0;32mI (136381) main: [CSV] 28;41349;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.595;0.000;0.625;0;0;[0m
+[0;32mI (136601) main: [CSV] 29;41399;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-742.049;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.566;0.000;0.324;1.000;1.000;0;0;[0m
+[0;32mI (136811) main: [CSV] 30;41449;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-60.542;1.000;1.000;1.000;1.000;1.000;0.504;0.000;0.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (137031) main: [CSV] 31;41500;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;950.731;1.000;1.000;0.000;0.000;0.481;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (137131) main: [CSV] 32;41550;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;0.000;0.000;0.711;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (137341) main: [CSV] 33;41600;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;0.000;0.000;0.696;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (137571) main: [CSV] 34;41651;0.000;0.000;-0.002;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;0.000;0.561;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;
+[0;32mI (137791) main: [CSV] 35;41701;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;1125.472;1.000;0.671;0.000;0.000;0.652;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (137891) main: [CSV] 36;41751;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-6.417;1.000;1.000;1.000;1.000;1.000;0.436;0.000;0.353;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (138111) main: [CSV] 37;41801;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-839.389;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.415;0.000;0.635;1.000;0;0;[0m
+[0;32mI (138321) main: [CSV] 38;41852;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.569;0;0;[0m
+[0;32mI (138541) main: [CSV] 39;41902;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (138761) main: [CSV] 40;41953;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (138861) main: [CSV] 41;42003;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.747;0.000;0;0;[0m
+[0;32mI (139071) main: [CSV] 42;42053;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-1334.355;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.489;0.000;0.307;1.000;0;0;[0m
+[0;32mI (139291) main: [CSV] 43;42104;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-474.502;1.000;1.000;1.000;1.000;1.000;1.000;0.725;0.000;0.000;0.676;1.000;1.000;1.000;0;0;[0m
+[0;32mI (139511) main: [CSV] 44;42154;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;564.370;1.000;1.000;1.000;0.457;0.000;0.000;0.670;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (139721) main: [CSV] 45;42204;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;1277.730;1.000;0.000;0.000;0.422;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (139831) main: [CSV] 46;42254;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;889.293;1.000;0.514;0.000;0.479;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (140051) main: [CSV] 47;42304;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;284.375;1.000;1.000;1.000;1.000;0.281;0.000;0.340;1.000;1.000;1.000;1.000;1.000;1.000;0;0;
+[0;32mI (140261) main: [CSV] 48;42355;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-535.912;1.000;1.000;1.000;1.000;1.000;1.000;0.679;0.000;0.000;0.527;1.000;1.000;1.000;0;0;[0m
+[0;32mI (140491) main: [CSV] 49;42405;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-1065.906;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.000;0.000;0.568;1.000;0;0;[0m
+[0;32mI (140691) main: [CSV] 50;42455;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.684;0.667;0;0;[0m
+[0;32mI (140821) main: [CSV] 51;42506;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (141031) main: [CSV] 52;42556;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.695;0.499;0.695;0;0;[0m
+[0;32mI (141241) main: [CSV] 53;42607;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-1091.522;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0.633;0.000;0.000;0.722;1.000;0;0;[0m
+[0;32mI (141441) main: [CSV] 54;42657;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;-507.448;1.000;1.000;1.000;1.000;1.000;0.707;0.000;0.000;0.000;0.661;1.000;1.000;1.000;0;0;[0m
+[0;32mI (141681) main: [CSV] 55;42707;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;1090.978;1.000;1.000;0.577;0.000;0.000;0.000;0.439;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (141791) main: [CSV] 56;42758;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;1800.000;0.000;0.000;0.298;0.629;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (141981) main: [CSV] 57;42808;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (142221) main: [CSV] 58;42858;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (142431) main: [CSV] 59;42909;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (142541) main: [CSV] 60;42959;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;
+[0;32mI (142741) main: [CSV] 61;43009;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (142981) main: [CSV] 62;43060;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (143191) main: [CSV] 63;43110;0.000;0.000;-0.003;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (143391) main: [CSV] 64;43161;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (143501) main: [CSV] 65;43211;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (143741) main: [CSV] 66;43261;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (143951) main: [CSV] 67;43312;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (144091) main: [CSV] 68;43362;0.000;0.000;-0.004;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0.000;0;0;0;0;2100.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;1.000;0;0;[0m
+[0;32mI (144101) main: [CSV] BT_END[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556W (149291) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)
+[0;33mW (149301) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (149301) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+[0;33mW (155651) BT_RFCOMM: port_rfc_closed RFCOMM connection in server:0 state 2 closed: Peer connection failed (res: 16)[0m
+[0;33mW (155651) BT_HCI: hcif disc complete: hdl 0x80, rsn 0x8 dev_find 1[0m
+[0;33mW (155661) main: [BT] STM desconectou. Rebuscando...[0m
+[0;32mI (157121) main: [GAP] HornetBT encontrado! Conectando...[0m
+[0;33mW (157131) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (157881) BT_HCI: hcif conn complete: hdl 0x80, st 0x0[0m
+[0;33mW (157901) BT_L2CAP: l2c_fcr_adj_our_req_options (mode 3): ERROR: No FCR options set using BASIC mode[0m
+[0;33mW (158031) BT_APPL: new conn_srvc id:26, app_id:1[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (160951) wifi:new:<1,1>, old:<1,1>, ap:<1,1>, sta:<255,255>, prof:1, snd_ch_cfg:0x0
+[0;32mI (160951) wifi:station: 00:45:e2:95:1d:ab join, AID=1, bgn, 40U[0m
+[0;32mI (161241) esp_netif_lwip: DHCP server assigned IP to a client, IP is: 192.168.4.2[0m
+[0;32mI (162131) main: [BT] Conectado ao STM! Conexão permanecerá aberta.[0m
+[0;33mW (163231) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)[0m
+[0;33mW (163251) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (163251) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556I (177951) wifi:<ba-add>idx:2 (ifx:1, 00:45:e2:95:1d:ab), tid:0, ssn:163, winSize:64
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556I (183341) main: [CSV] Python conectado. Encaminhando linhas do STM...
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556W (213381) main: [CSV] Timeout aguardando linha do STM.
+[0;32mI (213381) main: [CSV] Aguardando Python na porta 5001...[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556I (284191) main: [BIN] Recebendo 2 pontos do Python...
+[0;32mI (284191) main: [BIN] OK! x[0]=0 y[0]=0 pwm[0]=4000[0m
+[0;32mI (284191) main:   [0] x=0 y=0 pwm=4000[0m
+[0;32mI (284191) main:   [1] x=0 y=0 pwm=4000[0m
+[0;32mI (284191) main: Enviando 2 pontos ao STM...[0m
+[0;32mI (284221) main: Envio ao STM concluído.[0m
+[0;32mI (284221) main: [BIN] Aguardando trajetória do Python...[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556W (289421) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)
+[0;33mW (289421) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (289421) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556I (357841) main: [BIN] Recebendo 2 pontos do Python...
+[0;32mI (357851) main: [BIN] OK! x[0]=0 y[0]=0 pwm[0]=4000[0m
+[0;32mI (357851) main:   [0] x=0 y=0 pwm=4000[0m
+[0;32mI (357851) main:   [1] x=0 y=0 pwm=4000[0m
+[0;32mI (357851) main: Enviando 2 pontos ao STM...[0m
+[0;32mI (357871) main: Envio ao STM concluído.[0m
+[0;32mI (357881) main: [BIN] Aguardando trajetória do Python...[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556I (362581) main: [BIN] Recebendo 2 pontos do Python...
+[0;32mI (362581) main: [BIN] OK! x[0]=0 y[0]=0 pwm[0]=4000[0m
+[0;32mI (362591) main:   [0] x=0 y=0 pwm=4000[0m
+[0;32mI (362591) main:   [1] x=0 y=0 pwm=4000[0m
+[0;32mI (362591) main: Enviando 2 pontos ao STM...[0m
+[0;32mI (362611) main: Envio ao STM concluído.[0m
+[0;32mI (362611) main: [BIN] Aguardando trajetória do Python...[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556W (367811) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)
+[0;33mW (367821) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (367821) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556I (370721) main: [BIN] Recebendo 2 pontos do Python...
+[0;32mI (370721) main: [BIN] OK! x[0]=0 y[0]=0 pwm[0]=4000[0m
+[0;32mI (370721) main:   [0] x=0 y=0 pwm=4000[0m
+[0;32mI (370721) main:   [1] x=0 y=0 pwm=4000[0m
+[0;32mI (370731) main: Enviando 2 pontos ao STM...[0m
+[0;32mI (370751) main: Envio ao STM concluído.[0m
+[0;32mI (370751) main: [BIN] Aguardando trajetória do Python...[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556W (375951) BT_HCI: hci cmd send: sniff: hdl 0x80, intv(400 800)
+[0;33mW (375961) BT_HCI: hcif mode change: hdl 0x80, mode 0, intv 0, status 0x24[0m
+[1;31mE (375961) BT_APPL: bta_dm_pm_btm_status hci_status=36[0m
+ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556ASSERT_WARN(1 8), in lc_task.c at line 1556W (394911) BT_RFCOMM: port_rfc_closed RFCOMM connection in server:0 state 2 closed: Peer connection failed (res: 16)
+[0;33mW (394911) BT_HCI: hcif disc complete: hdl 0x80, rsn 0x8 dev_find 1[0m
+[0;33mW (394921) main: [BT] STM desconectou. Rebuscando...[0m
+[0;33mW (407731) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (425541) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (443351) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (461161) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (478971) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (496781) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (514591) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;32mI (526201) wifi:station: 00:45:e2:95:1d:ab leave, AID = 1, reason = 8, bss_flags is 756835, bss:0x3ffe5010[0m
+[0;32mI (526211) wifi:new:<1,0>, old:<1,1>, ap:<1,1>, sta:<255,255>, prof:1, snd_ch_cfg:0x0[0m
+[0;32mI (526211) wifi:<ba-del>idx:2, tid:0[0m
+[0;32mI (526211) wifi:new:<1,1>, old:<1,0>, ap:<1,1>, sta:<255,255>, prof:1, snd_ch_cfg:0x0[0m
+[0;33mW (532401) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (550211) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (568011) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (585821) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (603631) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (621441) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
+[0;33mW (639251) main: [GAP] HornetBT não encontrado. Tentando novamente em 5s...[0m
