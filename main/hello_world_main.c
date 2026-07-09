@@ -4,6 +4,7 @@
 #include "freertos/task.h"
 #include "freertos/semphr.h"
 #include "freertos/queue.h"
+#include "freertos/stream_buffer.h"
 #include "esp_wifi.h"
 #include "esp_event.h"
 #include "esp_log.h"
@@ -22,7 +23,7 @@
 #define AP_PORT_CSV   5001    // porta para receber CSV (STM → ESP → Python)
 #define STM_BT_NAME   "HornetBT"   // nome do dispositivo HC-05/STM
 #define MAX_PONTOS    10000
-#define SPP_CHUNK     500
+#define SPP_CHUNK     512
 
 static const char *TAG = "main";
 
@@ -42,45 +43,19 @@ static uint32_t          g_n       = 0;
 static SemaphoreHandle_t g_dados_mutex;
 static SemaphoreHandle_t g_spp_write_sem;
 
-// ── Fila de linhas CSV recebidas do STM (BT → tcp_csv_task) ───────────────────
-#define CSV_LINE_MAX   512
-#define CSV_QUEUE_LEN  64
-typedef struct { char line[CSV_LINE_MAX]; } csv_line_t;
-static QueueHandle_t g_csv_queue = NULL;
+// ── Repasse BT → TCP (porta 5001) ────────────────────────────────────────────
+// FreeRTOS: 1 único produtor (callback SPP) e 1 único consumidor (tcp_csv_task).
+//
+// ZERO PERDA por CONTRAPRESSÃO (backpressure): quando o buffer enche, o callback
+// do SPP BLOQUEIA em vez de descartar. Como o L2CAP ERTM está ligado
+// (enable_l2cap_ertm = true), segurar o callback faz o STM PARAR de transmitir
+// até o consumidor esvaziar — nenhum byte é perdido, só desacelera. Por isso o
+// tamanho do buffer NÃO precisa comportar o CSV inteiro.
+#define BT_STREAM_BUF_SIZE   (16 * 1024)   // buffer de desacoplamento BT->TCP
+#define BT_SEND_TIMEOUT_MS   5000          // quanto o callback espera espaço no buffer
 
-// ── Buffer de montagem de linhas CSV (recebidas do STM) ───────────────────────
-static char g_line_buf[CSV_LINE_MAX];
-static int  g_line_pos = 0;
-
-// ============================================================================
-// CSV — monta linhas e enfileira para envio ao Python
-// ============================================================================
-
-static void csv_enqueue_line(const char *line)
-{
-    ESP_LOGI(TAG, "[CSV] %s", line);
-    csv_line_t msg;
-    strncpy(msg.line, line, CSV_LINE_MAX - 1);
-    msg.line[CSV_LINE_MAX - 1] = '\0';
-    xQueueSend(g_csv_queue, &msg, 0);  // não bloqueia se a fila estiver cheia
-}
-
-static void csv_handle_incoming(const uint8_t *data, uint16_t len)
-{
-    for (int i = 0; i < len; i++) {
-        char c = (char)data[i];
-        if (c == '\r') continue;
-        if (c == '\n') {
-            g_line_buf[g_line_pos] = '\0';
-            if (g_line_pos > 0)
-                csv_enqueue_line(g_line_buf);
-            g_line_pos = 0;
-            continue;
-        }
-        if (g_line_pos < CSV_LINE_MAX - 1)
-            g_line_buf[g_line_pos++] = c;
-    }
-}
+static StreamBufferHandle_t g_bt_stream    = NULL;
+static uint32_t             g_bt_rx_total  = 0;   // bytes recebidos desde a conexão (estatística)
 
 // ============================================================================
 // BLUETOOTH SPP — uma única conexão MASTER com o STM
@@ -102,22 +77,50 @@ static void spp_callback(esp_spp_cb_event_t event, esp_spp_cb_param_t *param)
     case ESP_SPP_OPEN_EVT:
         g_handle_stm    = param->open.handle;
         g_stm_conectado = true;
-        g_line_pos      = 0;
+        g_bt_rx_total   = 0;
+        // Descarta resíduo de uma transferência anterior para não corromper
+        // o início do próximo CSV.
+        if (g_bt_stream) xStreamBufferReset(g_bt_stream);
         ESP_LOGI(TAG, "[BT] Conectado ao STM! Conexão permanecerá aberta.");
         break;
 
     // ── STM desconectou — tenta reconectar automaticamente ────────────────
     case ESP_SPP_CLOSE_EVT:
         g_stm_conectado = false;
-        g_line_pos      = 0;
+        g_bt_rx_total   = 0;
         ESP_LOGW(TAG, "[BT] STM desconectou. Rebuscando...");
         esp_bt_gap_start_discovery(ESP_BT_INQ_MODE_GENERAL_INQUIRY, 10, 0);
         break;
 
-    // ── Dados recebidos do STM (CSV) ───────────────────────────────────────
+    // ── Dados recebidos do STM — repassa cru para o stream buffer ─────────
+    // Escrevemos TODO o bloco no buffer, BLOQUEANDO se ele estiver cheio.
+    // Com timeout > 0, quando o consumidor não drena a tempo o callback segura;
+    // como o L2CAP ERTM está ligado, isso faz o STM PARAR de transmitir até
+    // haver espaço — contrapressão, zero perda. Loop porque um envio com
+    // timeout pode gravar só parte do bloco.
     case ESP_SPP_DATA_IND_EVT:
-        if (param->data_ind.handle == g_handle_stm)
-            csv_handle_incoming(param->data_ind.data, param->data_ind.len);
+        if (param->data_ind.handle == g_handle_stm) {
+            uint16_t len = param->data_ind.len;
+            g_bt_rx_total += len;
+
+            size_t off = 0;
+            while (off < len) {
+                size_t sent = xStreamBufferSend(g_bt_stream,
+                                                param->data_ind.data + off,
+                                                len - off,
+                                                pdMS_TO_TICKS(BT_SEND_TIMEOUT_MS));
+                off += sent;
+                if (sent == 0) {
+                    // Buffer cheio por BT_SEND_TIMEOUT_MS: o consumidor não está
+                    // drenando (Python desconectado da porta 5001?). Só aqui há
+                    // risco de perda — sinalizamos claramente.
+                    ESP_LOGE(TAG, "[BT] Consumidor parado — %u byte(s) do CSV NAO enviados. "
+                                  "Python conectado na porta %d?",
+                             (unsigned)(len - off), AP_PORT_CSV);
+                    break;
+                }
+            }
+        }
         break;
 
     // ── Confirmação de escrita (ESP → STM) ─────────────────────────────────
@@ -327,6 +330,19 @@ static int recv_all(int sock, uint8_t *buf, int n)
     return total;
 }
 
+// send() pode enviar MENOS bytes que o pedido (buffer TCP cheio). Sem este loop
+// o excedente seria perdido — daí faltarem bytes no CSV do lado do Python.
+static int send_all(int sock, const uint8_t *buf, size_t n)
+{
+    size_t total = 0;
+    while (total < n) {
+        int s = send(sock, buf + total, n - total, 0);
+        if (s <= 0) return -1;
+        total += (size_t)s;
+    }
+    return (int)total;
+}
+
 void tcp_bin_task(void *pvParam)
 {
     struct sockaddr_in srv = {
@@ -401,9 +417,10 @@ void tcp_bin_task(void *pvParam)
 }
 
 // ============================================================================
-// TCP SERVER — porta 5001 — encaminha CSV do STM ao Python
-// Cada linha CSV recebida do STM via BT é repassada ao Python via TCP.
-// Protocolo: texto puro, uma linha por vez terminada em '\n'.
+// TCP SERVER — porta 5001 — encaminha ao Python o que chega do STM por BT
+// Repasse cru: os bytes recebidos via SPP são escritos no stream buffer pelo
+// callback BT e lidos aqui, sendo enviados ao Python assim que chegam — sem
+// parsing/reformatação, sem esperar linha completa.
 // ============================================================================
 
 void tcp_csv_task(void *pvParam)
@@ -419,34 +436,44 @@ void tcp_csv_task(void *pvParam)
     bind(listen_sock, (struct sockaddr *)&srv, sizeof(srv));
     listen(listen_sock, 1);
 
+    uint8_t buf[256];   // buffer de repasse — só precisa caber um chunk por vez
+
     while (1) {
         ESP_LOGI(TAG, "[CSV] Aguardando Python na porta %d...", AP_PORT_CSV);
         int client = accept(listen_sock, NULL, NULL);
         if (client < 0) continue;
-        ESP_LOGI(TAG, "[CSV] Python conectado. Encaminhando linhas do STM...");
 
-        csv_line_t msg;
+        // TCP_NODELAY: envia imediatamente (sem Nagle), reduzindo a chance de
+        // o buffer do BT encher esperando o socket agrupar dados.
+        int one = 1;
+        setsockopt(client, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one));
+        ESP_LOGI(TAG, "[CSV] Python conectado. Encaminhando dados do STM...");
+
+        uint32_t total_fwd = 0;
         bool erro = false;
-
         while (!erro) {
-            if (xQueueReceive(g_csv_queue, &msg, pdMS_TO_TICKS(30000)) != pdTRUE) {
-                ESP_LOGW(TAG, "[CSV] Timeout aguardando linha do STM.");
-                break;
+            size_t n = xStreamBufferReceive(g_bt_stream, buf, sizeof(buf),
+                                             pdMS_TO_TICKS(30000));
+            if (n == 0) {
+                // Sem dados por 30s: transferência terminou ou ainda não começou.
+                // Mantém a conexão viva em vez de fechar.
+                ESP_LOGI(TAG, "[CSV] Sem dados há 30s — aguardando (%lu bytes enviados até agora).",
+                         (unsigned long)total_fwd);
+                continue;
             }
-
-            int len = strlen(msg.line);
-            msg.line[len]     = '\n';
-            msg.line[len + 1] = '\0';
-            if (send(client, msg.line, len + 1, 0) < 0) {
-                ESP_LOGE(TAG, "[CSV] Erro enviando linha ao Python.");
+            if (send_all(client, buf, n) < 0) {
+                ESP_LOGE(TAG, "[CSV] Python desconectou/erro ao enviar.");
                 erro = true;
-            }
-
-            if (strncmp(msg.line, "BT_END:", 7) == 0) {
-                ESP_LOGI(TAG, "[CSV] Transmissão encerrada.");
                 break;
             }
+            total_fwd += n;
+            // Imprime no monitor exatamente o que foi enviado ao Python.
+            // %.*s trata o bloco como texto sem depender de terminador nulo.
+            ESP_LOGI(TAG, "[CSV->PY] %u byte(s) (total %lu): %.*s",
+                     (unsigned)n, (unsigned long)total_fwd, (int)n, (char *)buf);
         }
+        ESP_LOGI(TAG, "[CSV] Conexão encerrada. Total enviado ao Python: %lu bytes.",
+                 (unsigned long)total_fwd);
         close(client);
     }
 }
@@ -460,12 +487,13 @@ void app_main(void)
     nvs_flash_init();
     g_dados_mutex   = xSemaphoreCreateMutex();
     g_spp_write_sem = xSemaphoreCreateBinary();
-    g_csv_queue     = xQueueCreate(CSV_QUEUE_LEN, sizeof(csv_line_t));
+    g_bt_stream     = xStreamBufferCreate(BT_STREAM_BUF_SIZE, 1);
 
     bt_init();        
     wifi_init_ap();
 
     xTaskCreate(tcp_bin_task, "tcp_bin", 16384, NULL, 5, NULL);
 
-    xTaskCreate(tcp_csv_task, "tcp_csv", 4096,  NULL, 4, NULL);
+    xTaskCreate(tcp_csv_task, "tcp_csv", 3072,  NULL, 4, NULL);
 }
+
